@@ -13,7 +13,7 @@ Cliente Android de jogador do Quiz Arena, desenvolvido em Kotlin e Jetpack Compo
 1. Abre esta pasta no Android Studio. O projeto usa o Gradle Wrapper 9.6.0, JDK 25 e a plataforma do SDK Android 37.
 2. Aguarda pela sincronização do Gradle. A primeira sincronização precisa de acesso aos repositórios de dependências.
 3. Executa a configuração `app` num dispositivo Android. Para verificar o circuito por inclinação, usa um telemóvel com acelerómetro.
-4. Introduz uma alcunha e o código de cinco carateres de uma sala existente. Para criar uma sala de teste, escolhe um nível publicado e introduz o código de criação facultado pelo docente, quando exigido.
+4. Introduz uma alcunha e o código de cinco carateres de uma sala existente. Para criar uma sala de teste, escolhe um nível publicado e introduz o código de criação indicado no anexo 10 do enunciado.
 
 No Windows, a compilação e os testes unitários também podem ser executados com `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest`. Em macOS ou Linux, usa `sh gradlew :app:assembleDebug :app:testDebugUnitTest`. O APK de depuração é gerado em `app/build/outputs/apk/debug/app-debug.apk`.
 

@@ -72,3 +72,13 @@ Este histórico regista a conversa desta implementação e as operações efetua
 > Confirmei com o servidor as respostas, a conclusão do circuito e o pódio por WebSocket. A recuperação dos resultados por HTTP devolveu erro 500. Faltam o teste do acelerómetro num telemóvel e a publicação do repositório no GitHub para a entrega.
 
 Os caminhos locais desta conversa foram omitidos na publicação no GitHub.
+
+## Correção da criação de salas
+
+> não dá para criar sala pelo que eu testei no android do meu amigo
+
+Ao perguntar que mensagem era apresentada, o aluno respondeu:
+
+> aparece "código de criação inválido" e se não meter código não faz nada
+
+O pedido à API sem o código devolveu HTTP 403. O mesmo pedido com o código do anexo 10 criou uma sala de teste em estado lobby. A versão 1.1 mostra junto ao campo o que falta ou porque foi recusado, e identifica o anexo onde está o código. A compilação e os oito testes unitários passaram.

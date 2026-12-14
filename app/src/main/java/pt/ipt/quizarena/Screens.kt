@@ -222,9 +222,19 @@ private fun Home(
                 }
             }
             OutlinedTextField(
-                value = creationCode, onValueChange = { creationCode = it },
+                value = creationCode,
+                onValueChange = {
+                    creationCode = it
+                    model.clearCreationCodeError()
+                },
                 label = { Text("Código de criação") },
-                supportingText = { Text("Preenche se o docente indicar um código.") },
+                supportingText = {
+                    Text(game.creationCodeError ?: "Usa o código do anexo 10 do enunciado.")
+                },
+                isError = game.creationCodeError != null,
+                keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.Characters, autoCorrectEnabled = false
+                ),
                 visualTransformation = PasswordVisualTransformation(), singleLine = true,
                 enabled = !game.busy, modifier = Modifier.fillMaxWidth()
             )

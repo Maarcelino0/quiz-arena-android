@@ -36,6 +36,7 @@ internal data class GameState(
     val loadingLevels: Boolean = false,
     val levels: List<Level> = emptyList(),
     val levelError: String? = null,
+    val creationCodeError: String? = null,
     val notice: String? = null,
     val players: List<Player> = emptyList(),
     val host: String? = null,
@@ -110,6 +111,10 @@ internal class GameViewModel : ViewModel() {
         }
     }
 
+    fun clearCreationCodeError() {
+        mutable.update { if (it.creationCodeError == null) it else it.copy(creationCodeError = null) }
+    }
+
     fun create(name: String, level: Level, code: String) {
         if (state.value.busy || state.value.page != Page.HOME) return
         if (name.isBlank()) {
@@ -117,12 +122,26 @@ internal class GameViewModel : ViewModel() {
             return
         }
         val id = connection
-        mutable.update { it.copy(busy = true) }
+        val creationCode = code.trim()
+        mutable.update { it.copy(busy = true, creationCodeError = null) }
         work = viewModelScope.launch {
             serverCall(onFailure = { message ->
                 if (id == connection) mutable.update { it.copy(busy = false, notice = message) }
             }) {
-                val room = api.create(level.id, code.trim())
+                val room = try {
+                    api.create(level.id, creationCode)
+                } catch (failure: HttpFailure) {
+                    if (failure.status != 403) throw failure
+                    val message = if (creationCode.isEmpty()) {
+                        "Introduz o código de criação indicado no anexo 10 do enunciado."
+                    } else {
+                        "Código de criação inválido. Confirma o código no anexo 10 do enunciado."
+                    }
+                    if (id == connection) {
+                        mutable.update { it.copy(busy = false, creationCodeError = message) }
+                    }
+                    return@serverCall
+                }
                 if (id == connection) connect(room, name.trim(), true)
             }
         }
